@@ -3,8 +3,9 @@ import java.util.Scanner;
 
 class libraryWork{
     
-    int i;
+    static int i;
     String []Books; 
+    String name;
     int Bookno[] ;
     
    libraryWork(){
@@ -133,13 +134,88 @@ class libraryWork{
     
 }
 
-public class newLibrary {
+
+
+class libraryInternalWork{
     
-    public static void main(String[] args) {
+    libraryWork l[] = new libraryWork[10];
+    
+    Scanner sc = new Scanner(System.in);
+    
+    static int i;
+    
+    void addLibrary() {
         
-        Scanner sc = new Scanner (System.in);
+        if(i==10){
+            
+            System.out.println("There is no more space for library!");
+            return;
+            
+        }
         
-        libraryWork l = new libraryWork();
+        l[i] = new libraryWork();
+        
+        System.out.println("Enter the name of library");
+        
+        l[i].name = sc.nextLine();
+        
+        System.out.println("the library has been added!");
+        i++;
+        
+        
+    }
+    
+    int chosseLibrary() {
+        
+        int j;
+        
+        System.out.println("____________________________");
+        
+        for(j=0; j<i; j++) {
+            
+            
+            System.out.println("* " + l[j].name);
+            
+        }
+        
+        System.out.println("____________________________");
+        
+        System.out.println("Enter the name of Library");
+        
+        String name2 = sc.nextLine();
+        
+        for(j=0; j<i; j++) {
+            
+            if(name2.equals(l[j].name)) {
+                
+                System.out.println("The Library has been chossed!");
+                return j;
+                
+                
+            }
+        }
+        
+        if(j==i) {
+            
+            return -1;
+            
+        }
+        
+       return j; 
+    }
+    
+    
+    void libraryOperation() {
+        
+        System.out.println("Chosse your library");
+        
+        int j = chosseLibrary();
+        
+        if(j==-1) {
+            
+            System.out.println("Your library has not found!");
+            return ;
+        }
         
         int choice = 0;
         
@@ -158,19 +234,19 @@ public class newLibrary {
             switch(choice) {
                 
                 case 1:
-                l.addBook(); 
+                l[j].addBook(); 
                 break;
                 
                 case 2: 
-                l.showBook(); 
+                l[j].showBook(); 
                 break;
                 
                 case 3:
-                l.issueBook(); 
+                l[j].issueBook(); 
                 break;
                 
                 case 4:
-                l.returnBook(); 
+                l[j].returnBook(); 
                 break; 
                 
                 case 5:
@@ -184,42 +260,65 @@ public class newLibrary {
             
         }
         
-        choice = 0;
+    }
+    
+    void showAvalableLibrary() {
         
-        libraryWork l2 = new libraryWork();
+        System.out.println("____________________________");
         
-        while( choice != 5 ) {
+        for(int j=0; j<i; j++) {
+            
+            
+            System.out.println(l[j].name);
+            
+        }
+        
+        System.out.println("____________________________");
+    }
+    
+}
+
+
+public class newLibrary2nd {
+    
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner (System.in);
+        
+        libraryInternalWork l = new libraryInternalWork();
+        
+        int choice = 0;
+        
+          while( choice != 4 ) {
             
             System.out.println("___________________________________________________________");
             
-            System.out.println("Welcome to the Library, You can select the following operatons");
+            System.out.println("Welcome to the Libraries");
             
             System.out.println("___________________________________________________________");
             
-            System.out.println("1:- Add Books\n2:- Show Book\n3:- Issue Book\n4:- Return Book\n5:- EXIT");
+            System.out.println("1:- Add Library\n2:- Show Library\n3:- Chosse Operarion in library\n4:- EXIT");
             
             choice = sc.nextInt();
             
             switch(choice) {
                 
                 case 1:
-                l2.addBook(); 
+                l.addLibrary(); 
                 break;
                 
                 case 2: 
-                l2.showBook(); 
+                l.showAvalableLibrary(); 
                 break;
                 
                 case 3:
-                l2.issueBook(); 
+                l.libraryOperation(); 
                 break;
                 
                 case 4:
-                l2.returnBook(); 
                 break; 
                 
-                case 5:
-                return;
+                
                 
                 default:
                 System.out.println("Enter a valid choice");
