@@ -1,0 +1,236 @@
+
+import java.util.Scanner;
+
+class libraryWork{
+    
+    static int i;
+    String []Books; 
+    int Bookno[] ;
+    
+   libraryWork(){
+       
+       this.Books = new  String[10];
+       
+       this.Bookno = new int [10];
+       
+       this.i = 0; 
+       
+   }
+    
+
+    
+   Scanner sc = new Scanner(System.in); 
+    
+   void addBook() {
+       
+       if( i < 10) {
+           
+           System.out.println("_________________________________");
+                   
+           System.out.println("Enter book Name to add in Library");
+           Books[i] = sc.nextLine();
+           i++;
+           Bookno[i-1]=i;
+           
+           System.out.println("Book added succesfuly");
+               
+       } 
+       else {
+           
+            System.out.println("There is no more space for books!");    
+           
+       }
+      
+       
+   } 
+    
+   void showBook() {
+       
+       int j;
+       
+       System.out.println("_________________");
+       
+       for (j=0; j<i ; j++) {
+           
+           if(Bookno[j] == 0) {
+               
+               continue;
+           }
+           System.out.println( j+1 +" "+Books[j]);
+           
+       }
+       
+      
+       
+   }
+       
+   void issueBook(){
+       
+       int no;
+       
+     System.out.println("_____________________________");
+       
+       
+       System.out.println("Enter Book no ");
+       no = sc.nextInt();
+       
+       if ( no <=0 ||  no >i) {
+           
+           System.out.println(no+" is invalid no try again");
+           return;
+       }
+       
+       
+       
+       System.out.println("_______________________________");
+       
+       for(int j=0; j<i; j++) {
+           
+           if (no == Bookno[j]) {
+               
+               System.out.println("Book is issued succesfully");
+               Bookno[no-1] = 0;
+               
+               return;
+               
+           }
+           
+       }
+       
+       System.out.println("Book is not avalable for issue");
+       
+       
+       
+   } 
+    
+   void returnBook() {
+       
+       int no ;
+       System.out.println("________________________");
+       System.out.println("Enter Book no for return ");
+       
+       no = sc.nextInt();
+       
+       if(no <=0 || no>i)
+       {
+           System.out.println("Invalid book no try again ");
+           return;
+       }
+      
+       
+       if( Bookno[no-1] == 0 ) {
+           
+           System.out.println("Your book is succesfuly returned ");
+           Bookno[no-1] = no;
+           return;
+       }
+       
+       
+       
+       System.out.println("Return unsuccesful");
+       
+   } 
+    
+}
+
+public class newLibrary {
+    
+    public static void main(String[] args) {
+        
+        Scanner sc = new Scanner (System.in);
+        
+        libraryWork l = new libraryWork();
+        
+        int choice = 0;
+        
+        while( choice != 5 ) {
+            
+            System.out.println("___________________________________________________________");
+            
+            System.out.println("Welcome to the Library, You can select the following operatons");
+            
+            System.out.println("___________________________________________________________");
+            
+            System.out.println("1:- Add Books\n2:- Show Book\n3:- Issue Book\n4:- Return Book\n5:- EXIT");
+            
+            choice = sc.nextInt();
+            
+            switch(choice) {
+                
+                case 1:
+                l.addBook(); 
+                break;
+                
+                case 2: 
+                l.showBook(); 
+                break;
+                
+                case 3:
+                l.issueBook(); 
+                break;
+                
+                case 4:
+                l.returnBook(); 
+                break; 
+                
+                case 5:
+                break;
+                
+                default:
+                System.out.println("Enter a valid choice");
+            }
+            
+            
+            
+        }
+        
+        choice = 0;
+        
+        libraryWork l2 = new libraryWork();
+        
+        while( choice != 5 ) {
+            
+            System.out.println("___________________________________________________________");
+            
+            System.out.println("Welcome to the Library, You can select the following operatons");
+            
+            System.out.println("___________________________________________________________");
+            
+            System.out.println("1:- Add Books\n2:- Show Book\n3:- Issue Book\n4:- Return Book\n5:- EXIT");
+            
+            choice = sc.nextInt();
+            
+            switch(choice) {
+                
+                case 1:
+                l2.addBook(); 
+                break;
+                
+                case 2: 
+                l2.showBook(); 
+                break;
+                
+                case 3:
+                l2.issueBook(); 
+                break;
+                
+                case 4:
+                l2.returnBook(); 
+                break; 
+                
+                case 5:
+                return;
+                
+                default:
+                System.out.println("Enter a valid choice");
+            }
+            
+            
+            
+        }
+        
+        
+    }
+}
+
+
