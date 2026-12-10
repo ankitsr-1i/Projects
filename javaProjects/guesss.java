@@ -8,28 +8,32 @@ public class guesss {
         Scanner sc = new Scanner(System.in);
         
         int random = rc.nextInt(1,101);
-        
-        System.out.println("Guess the number between 1 to 100 in 5 attempts");
-        
-        int guess = sc.nextInt();
+            
+        System.out.println("Guess the number between 1 to 100 in 5 attempts ");
         
         int  attempts=0;
+        
+        System.out.print(attempts+1 +":- ");
+        int guess = sc.nextInt();
+        
+        
+        
         
         while(attempts<5) {
             
             if(guess < random){
                 
-                System.out.println("Guess is low! try again");
+                System.out.println("Guess is low! try again ");
                 attempts++;
-                guess = sc.nextInt();
+                
                 
             }
             else if(guess > random){
                 
                  
-                System.out.println("Guess is high! try again");
+                System.out.println("Guess is high! try again ");
                 attempts++;
-                guess = sc.nextInt();
+              
                
                 
             }
@@ -42,13 +46,18 @@ public class guesss {
             }
             
             
-            if(attempts == 4 ){
+            if(attempts == 5  ){
+                System.out.println();
                 
                 System.out.println("You lose!");
                  
                 System.out.println("The number is : "+ random);
                 break;
             }
+            
+            System.out.print(attempts+1 +":- ");
+            guess = sc.nextInt();
+            
         }
         
        
